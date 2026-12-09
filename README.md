@@ -30,6 +30,10 @@ Full reports, with tables, charts, samples and checksums:
 - [Run 2: diffusion, perceptual metrics, inverse dynamics](results/wm-diffusion-idm-v1/README.md)
 - [Run 3: A100 night run and Matrix-Game 2.0](results/wm-night-v1/README.md)
 
+## Speedrun
+
+One open challenge: a model that is sharp, follows the controls and beats copy-last at 2s ahead, then the smallest such model. Rules and the current table are in [SPEEDRUN.md](SPEEDRUN.md). Live page: [tolo.one/speedrun](https://tolo.one/speedrun).
+
 ## Scripts
 
 | Script | What it does |
@@ -39,6 +43,7 @@ Full reports, with tables, charts, samples and checksums:
 | `scripts/wm_idm.py` | Trains an inverse dynamics model that reads keys and mouse from video |
 | `scripts/wm_eval.py` | Scores a model on the held-out split: SSIM, PSNR, LPIPS, sharpness, shuffled actions |
 | `scripts/wm_ctrl.py` | Reads actions back from a model's predicted video with the IDM |
+| `scripts/speedrun.py` | Scores any model against the speedrun bar, given a `predict()` function |
 | `scripts/wm_score_npy.py` | Scores rollouts saved as `.npy` from any other model |
 | `scripts/wm_mg2.py` | Runs Matrix-Game 2.0 on our windows |
 | `scripts/wm_compare.py`, `scripts/wm_report.py` | Build the result folders |
