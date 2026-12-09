@@ -1,0 +1,28 @@
+{
+ "stages": [
+  {
+   "utc": "07:13:38",
+   "stage": "setup on 32 cpus, 16 workers"
+  },
+  {
+   "utc": "07:13:57",
+   "stage": "episodes: 400 across 16 workers"
+  },
+  {
+   "utc": "07:26:57",
+   "stage": "episodes done: 400"
+  },
+  {
+   "utc": "07:26:57",
+   "stage": "training 20000 steps"
+  },
+  {
+   "utc": "08:21:45",
+   "stage": "done"
+  }
+ ],
+ "wall_seconds": 4087,
+ "train_seconds": 3265,
+ "price_per_hour": 0.179,
+ "cost_usd": 0.203
+}

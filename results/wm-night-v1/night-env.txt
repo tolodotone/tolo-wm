@@ -1,0 +1,11 @@
+gpu NVIDIA A100-SXM4-80GB, 81920 MiB, 615.71.09
+cpu 128 x AMD EPYC 7513 32-Core Processor
+python 3.12.16
+torch 2.8.0+cu128 cuda 12.8
+node v22.23.5
+weights_sha256 edm-v2-self/model.pt 67f95b85317863d3237e8d171467fcf245fea1cc00709e280af3a6389022be08
+weights_sha256 edm-v2/model.pt 3265f11ef99a553474cfc91983fbacbe802da2b27f0f9b641a98a2bed130c072
+weights_sha256 v1-seed11/model.pt 676de78a57af2a8eeab81bbf449f0d408f9cd62b17d80ad903ea8e5f4513b15c
+weights_sha256 v1-seed23/model.pt 20977faef470b604613dd447adbfafc91422b9196acf2f977dc1a5538385586a
+weights_sha256 wm-model-vast/model.pt 063f5a09f3449bcd9c56800aeff4c1f346afe67e7a351717c86d2a9938265eb5
+stopped_by_hand 2026-12-08T15:51:24Z before the idm, cross-world and scoring stages

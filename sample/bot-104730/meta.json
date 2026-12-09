@@ -1,0 +1,101 @@
+{
+ "id": "bot-104730",
+ "source": "bot",
+ "sim_version": "sim-1.0",
+ "fps": 10,
+ "width": 320,
+ "height": 180,
+ "frames": 71,
+ "clear_tick": 359,
+ "bot_tier": "medium",
+ "gen_seed": 104730,
+ "size": "medium",
+ "level": {
+  "v": 1,
+  "name": "Generated 4730",
+  "theme": "workshop",
+  "w": 16,
+  "d": 28,
+  "pieces": [
+   {
+    "t": "spawn",
+    "x": -4,
+    "z": 12,
+    "yaw": 0
+   },
+   {
+    "t": "finish",
+    "x": -3.5,
+    "z": -12
+   },
+   {
+    "t": "pit",
+    "x": -4,
+    "z": 6,
+    "w": 8,
+    "d": 2
+   },
+   {
+    "t": "pit",
+    "x": 4,
+    "z": 6,
+    "w": 8,
+    "d": 2
+   },
+   {
+    "t": "hurdle",
+    "x": 0,
+    "z": 0,
+    "len": 16,
+    "dir": "x"
+   },
+   {
+    "t": "wall",
+    "x": -7,
+    "z": -6,
+    "len": 2.5,
+    "dir": "x"
+   },
+   {
+    "t": "wall",
+    "x": 2.5,
+    "z": -6,
+    "len": 11.5,
+    "dir": "x"
+   },
+   {
+    "t": "door",
+    "id": 1,
+    "x": -4.5,
+    "z": -6,
+    "dir": "x",
+    "keys": true
+   },
+   {
+    "t": "key",
+    "x": 5.5,
+    "z": -1
+   },
+   {
+    "t": "gem",
+    "x": -5,
+    "z": 2.5
+   },
+   {
+    "t": "gem",
+    "x": -3.5,
+    "z": 6.5
+   },
+   {
+    "t": "crate",
+    "x": 2.5,
+    "z": 0
+   },
+   {
+    "t": "crate",
+    "x": -1.5,
+    "z": -5.5
+   }
+  ]
+ }
+}

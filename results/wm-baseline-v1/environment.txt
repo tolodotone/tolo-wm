@@ -1,0 +1,12 @@
+date 2026-12-08T08:23:25Z
+host Linux 6.8.0-149-generic x86_64
+gpu NVIDIA GeForce RTX 3080 Ti, 12288 MiB, 615.71.09
+cpu 32 x AMD Ryzen Threadripper PRO 3955WX 16-Cores
+ram 125 GB
+python 3.12.16
+torch 2.14.1+cu132 cuda 13.2
+numpy 2.5.5
+pillow 13.0.0
+node v22.23.5
+dataset_sha256 c33f251408712ad02252de4ad829b5785a2bdd5127e1700d51f45d20977198b2
+model_sha256 063f5a09f3449bcd9c56800aeff4c1f346afe67e7a351717c86d2a9938265eb5

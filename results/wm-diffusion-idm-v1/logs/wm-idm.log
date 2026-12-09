@@ -1,0 +1,33 @@
+350 train, 50 held out levels on cuda
+fraction 0.05: 18 levels, 1214 frames
+  step 1000 loss 0.0373
+  step 2000 loss 0.0029
+  step 3000 loss 0.0004
+  step 4000 loss 0.0001
+  step 5000 loss 0.0001
+  step 6000 loss 0.0001
+{"fraction": 0.05, "levels": 18, "frames": 1214, "minutes_of_play": 2.0, "seconds": 179, "windows": 3491, "macro_f1": 0.6766343326893453, "exact_keys": 0.9570323689487253, "mouse_dx_r2": 0.3457486629486084, "turn_sign_acc": 0.8679525222551929}
+fraction 0.15: 52 levels, 3628 frames
+  step 1000 loss 0.1888
+  step 2000 loss 0.1136
+  step 3000 loss 0.0325
+  step 4000 loss 0.0113
+  step 5000 loss 0.0185
+  step 6000 loss 0.0065
+{"fraction": 0.15, "levels": 52, "frames": 3628, "minutes_of_play": 6.0, "seconds": 166, "windows": 3491, "macro_f1": 0.7654948737286139, "exact_keys": 0.9641936407906044, "mouse_dx_r2": 0.470600962638855, "turn_sign_acc": 0.9228486646884273}
+fraction 0.4: 140 levels, 10486 frames
+  step 1000 loss 0.1998
+  step 2000 loss 0.1819
+  step 3000 loss 0.0546
+  step 4000 loss 0.0884
+  step 5000 loss 0.0351
+  step 6000 loss 0.0163
+{"fraction": 0.4, "levels": 140, "frames": 10486, "minutes_of_play": 17.5, "seconds": 167, "windows": 3491, "macro_f1": 0.7648288485004174, "exact_keys": 0.968776854769407, "mouse_dx_r2": 0.5270893573760986, "turn_sign_acc": 0.9347181008902077}
+fraction 1.0: 350 levels, 26890 frames
+  step 1000 loss 0.4566
+  step 2000 loss 0.3233
+  step 3000 loss 0.0757
+  step 4000 loss 0.7168
+  step 5000 loss 0.0913
+  step 6000 loss 0.0489
+{"fraction": 1.0, "levels": 350, "frames": 26890, "minutes_of_play": 44.8, "seconds": 167, "windows": 3491, "macro_f1": 0.703584246246161, "exact_keys": 0.9650529934116299, "mouse_dx_r2": 0.5739583969116211, "turn_sign_acc": 0.9332344213649851}

@@ -1,0 +1,13 @@
+{
+ "kind": "edm",
+ "params": 3977459,
+ "steps": 60000,
+ "batch": 64,
+ "ctx_noise": 0.3,
+ "self": 0.0,
+ "v2": true,
+ "delta": true,
+ "device": "cuda",
+ "train_episodes": 350,
+ "seconds": 9513
+}

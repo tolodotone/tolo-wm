@@ -1,0 +1,179 @@
+350 train, 50 held out episodes, 26890 train frames on cuda
+step 250 loss 0.2516 41s
+step 500 loss 0.2332 81s
+step 750 loss 0.2122 122s
+step 1000 loss 0.2284 162s
+step 1250 loss 0.1920 203s
+step 1500 loss 0.1881 244s
+step 1750 loss 0.1772 284s
+step 2000 loss 0.1764 325s
+step 2250 loss 0.1662 366s
+step 2500 loss 0.1846 406s
+step 2750 loss 0.1703 447s
+step 3000 loss 0.1652 488s
+step 3250 loss 0.1620 528s
+step 3500 loss 0.1434 569s
+step 3750 loss 0.1515 610s
+step 4000 loss 0.1267 651s
+step 4250 loss 0.1503 691s
+step 4500 loss 0.1432 732s
+step 4750 loss 0.1457 773s
+step 5000 loss 0.1623 813s
+step 5250 loss 0.1617 854s
+step 5500 loss 0.1243 895s
+step 5750 loss 0.1250 935s
+step 6000 loss 0.1212 976s
+step 6250 loss 0.1401 1017s
+step 6500 loss 0.1299 1057s
+step 6750 loss 0.1534 1098s
+step 7000 loss 0.1568 1139s
+step 7250 loss 0.1469 1180s
+step 7500 loss 0.1219 1220s
+step 7750 loss 0.1188 1261s
+step 8000 loss 0.1331 1302s
+step 8250 loss 0.1395 1342s
+step 8500 loss 0.1419 1383s
+step 8750 loss 0.1229 1424s
+step 9000 loss 0.1324 1464s
+step 9250 loss 0.1238 1505s
+step 9500 loss 0.1278 1546s
+step 9750 loss 0.1257 1587s
+step 10000 loss 0.1152 1627s
+step 10250 loss 0.1249 1668s
+step 10500 loss 0.1102 1709s
+step 10750 loss 0.1042 1749s
+step 11000 loss 0.1111 1790s
+step 11250 loss 0.1303 1831s
+step 11500 loss 0.1348 1871s
+step 11750 loss 0.1186 1912s
+step 12000 loss 0.1390 1953s
+step 12250 loss 0.1011 1993s
+step 12500 loss 0.1108 2034s
+step 12750 loss 0.0935 2075s
+step 13000 loss 0.1207 2116s
+step 13250 loss 0.0897 2156s
+step 13500 loss 0.1159 2197s
+step 13750 loss 0.1147 2238s
+step 14000 loss 0.1009 2278s
+step 14250 loss 0.1134 2319s
+step 14500 loss 0.0926 2360s
+step 14750 loss 0.0817 2400s
+step 15000 loss 0.0974 2441s
+step 15250 loss 0.1225 2482s
+step 15500 loss 0.0909 2523s
+step 15750 loss 0.0899 2563s
+step 16000 loss 0.0834 2604s
+step 16250 loss 0.0869 2645s
+step 16500 loss 0.0931 2685s
+step 16750 loss 0.0813 2726s
+step 17000 loss 0.0985 2767s
+step 17250 loss 0.0904 2807s
+step 17500 loss 0.0885 2848s
+step 17750 loss 0.1022 2889s
+step 18000 loss 0.1033 2930s
+step 18250 loss 0.0856 2970s
+step 18500 loss 0.0919 3011s
+step 18750 loss 0.0972 3052s
+step 19000 loss 0.0942 3092s
+step 19250 loss 0.1196 3133s
+step 19500 loss 0.0941 3174s
+step 19750 loss 0.1031 3214s
+step 20000 loss 0.1043 3255s
+{
+ "params": 3937827,
+ "size": [
+  128,
+  72
+ ],
+ "small": false,
+ "steps": 20000,
+ "device": "cuda",
+ "train_episodes": 350,
+ "test_episodes": [
+  "bot-1",
+  "bot-1047292",
+  "bot-1047304",
+  "bot-104745",
+  "bot-11",
+  "bot-1152021",
+  "bot-1152032",
+  "bot-1256750",
+  "bot-1256759",
+  "bot-1361478",
+  "bot-1361480",
+  "bot-1361483",
+  "bot-1361488",
+  "bot-1466210",
+  "bot-15",
+  "bot-1570936",
+  "bot-1570937",
+  "bot-1570941",
+  "bot-1570944",
+  "bot-16",
+  "bot-1675671",
+  "bot-1885136",
+  "bot-1989860",
+  "bot-1989863",
+  "bot-2094582",
+  "bot-209471",
+  "bot-2199314",
+  "bot-2304044",
+  "bot-2408770",
+  "bot-2408780",
+  "bot-2408783",
+  "bot-2513504",
+  "bot-2513508",
+  "bot-2722959",
+  "bot-2932427",
+  "bot-314188",
+  "bot-314197",
+  "bot-314198",
+  "bot-418922",
+  "bot-418932",
+  "bot-523651",
+  "bot-523658",
+  "bot-628379",
+  "bot-628387",
+  "bot-733104",
+  "bot-837844",
+  "bot-9",
+  "bot-942569",
+  "bot-942574",
+  "bot-942575"
+ ],
+ "seconds": 3265,
+ "horizon_frames": {
+  "1": {
+   "windows": 219,
+   "model_psnr": 27.86345511484364,
+   "copy_psnr": 22.223632128815673,
+   "model_ssim": 0.8303386858881336,
+   "copy_ssim": 0.6564125848687403,
+   "beats_copy_ssim": 0.9817351598173516
+  },
+  "5": {
+   "windows": 219,
+   "model_psnr": 24.328098018419798,
+   "copy_psnr": 19.190202007554984,
+   "model_ssim": 0.7350134801919057,
+   "copy_ssim": 0.507313561357864,
+   "beats_copy_ssim": 0.9908675799086758
+  },
+  "10": {
+   "windows": 219,
+   "model_psnr": 22.443859540164198,
+   "copy_psnr": 18.399525681587114,
+   "model_ssim": 0.6615579901220592,
+   "copy_ssim": 0.4565658883689201,
+   "beats_copy_ssim": 0.9497716894977168
+  },
+  "20": {
+   "windows": 219,
+   "model_psnr": 20.765505829902544,
+   "copy_psnr": 17.889947251097798,
+   "model_ssim": 0.5822114021810767,
+   "copy_ssim": 0.42243660823123097,
+   "beats_copy_ssim": 0.8721461187214612
+  }
+ }
+}

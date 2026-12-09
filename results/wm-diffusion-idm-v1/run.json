@@ -1,0 +1,27 @@
+{
+ "stages": [
+  {
+   "utc": "08:52:57",
+   "stage": "edm 30000 steps and idm 6000 steps"
+  },
+  {
+   "utc": "08:54:11",
+   "stage": "v1 scored"
+  },
+  {
+   "utc": "09:23:36",
+   "stage": "edm trained"
+  },
+  {
+   "utc": "09:25:50",
+   "stage": "edm scored"
+  },
+  {
+   "utc": "09:25:50",
+   "stage": "done"
+  }
+ ],
+ "wall_seconds": 1973,
+ "price_per_hour": 0.179,
+ "cost_usd": 0.098
+}

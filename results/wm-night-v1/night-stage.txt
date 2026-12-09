@@ -1,0 +1,3 @@
+11:25:56 setup on 128 cpus, 24 workers, NVIDIA A100-SXM4-80GB, 81920 MiB
+11:26:02 rendering 800 bot episodes and 250 explorer episodes per world
+11:26:04 gpu: diffusion v2 arms and v1 seeds on the first 400 episodes

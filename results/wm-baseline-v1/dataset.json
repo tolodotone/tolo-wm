@@ -1,0 +1,32 @@
+{
+ "episodes": 400,
+ "frames": 30581,
+ "train_episodes": 350,
+ "test_episodes": 50,
+ "fps": 10,
+ "size": [
+  320,
+  180
+ ],
+ "sim_version": [
+  "sim-1.0"
+ ],
+ "bot_tier": {
+  "medium": 240,
+  "easy": 159,
+  "hard": 1
+ },
+ "level_size": {
+  "small": 142,
+  "medium": 135,
+  "large": 123
+ },
+ "theme": {
+  "workshop": 96,
+  "night": 107,
+  "foundry": 100,
+  "garden": 97
+ },
+ "split_rule": "crc32(id) % 100 < 15 is held out",
+ "split_check": true
+}

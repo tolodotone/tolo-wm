@@ -1,0 +1,74 @@
+{
+ "id": "bot-1",
+ "source": "bot",
+ "sim_version": "sim-1.0",
+ "fps": 10,
+ "width": 320,
+ "height": 180,
+ "frames": 43,
+ "clear_tick": 191,
+ "bot_tier": "medium",
+ "gen_seed": 1,
+ "size": "small",
+ "level": {
+  "v": 1,
+  "name": "Generated 1",
+  "theme": "workshop",
+  "w": 20,
+  "d": 22,
+  "pieces": [
+   {
+    "t": "spawn",
+    "x": -0.5,
+    "z": 9,
+    "yaw": 0
+   },
+   {
+    "t": "finish",
+    "x": -2.5,
+    "z": -9
+   },
+   {
+    "t": "hurdle",
+    "x": 0,
+    "z": 3,
+    "len": 20,
+    "dir": "x"
+   },
+   {
+    "t": "pit",
+    "x": -5,
+    "z": -3,
+    "w": 10,
+    "d": 2
+   },
+   {
+    "t": "pit",
+    "x": 5,
+    "z": -3,
+    "w": 10,
+    "d": 2
+   },
+   {
+    "t": "gem",
+    "x": 8.5,
+    "z": -7
+   },
+   {
+    "t": "gem",
+    "x": -1.5,
+    "z": 4
+   },
+   {
+    "t": "gem",
+    "x": 1,
+    "z": 2.5
+   },
+   {
+    "t": "pillar",
+    "x": 1,
+    "z": -4.5
+   }
+  ]
+ }
+}

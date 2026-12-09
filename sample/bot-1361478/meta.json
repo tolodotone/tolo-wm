@@ -1,0 +1,119 @@
+{
+ "id": "bot-1361478",
+ "source": "bot",
+ "sim_version": "sim-1.0",
+ "fps": 10,
+ "width": 320,
+ "height": 180,
+ "frames": 98,
+ "clear_tick": 522,
+ "bot_tier": "medium",
+ "gen_seed": 1361478,
+ "size": "medium",
+ "level": {
+  "v": 1,
+  "name": "Generated 61478",
+  "theme": "garden",
+  "w": 22,
+  "d": 28,
+  "pieces": [
+   {
+    "t": "spawn",
+    "x": 3,
+    "z": 12,
+    "yaw": 0
+   },
+   {
+    "t": "finish",
+    "x": -6,
+    "z": -12
+   },
+   {
+    "t": "wall",
+    "x": -3,
+    "z": 6,
+    "len": 16,
+    "dir": "x"
+   },
+   {
+    "t": "wall",
+    "x": 9,
+    "z": 6,
+    "len": 4,
+    "dir": "x"
+   },
+   {
+    "t": "door",
+    "id": 1,
+    "x": 6,
+    "z": 6,
+    "dir": "x",
+    "keys": false
+   },
+   {
+    "t": "lever",
+    "x": -4.5,
+    "z": 9,
+    "opens": 1
+   },
+   {
+    "t": "spikes",
+    "x": -6.5,
+    "z": 0,
+    "w": 1.5,
+    "d": 1.5
+   },
+   {
+    "t": "spikes",
+    "x": 4,
+    "z": -2,
+    "w": 1.5,
+    "d": 1.5
+   },
+   {
+    "t": "spikes",
+    "x": 7.5,
+    "z": 1,
+    "w": 1.5,
+    "d": 1.5
+   },
+   {
+    "t": "wall",
+    "x": -10,
+    "z": -6,
+    "len": 2,
+    "dir": "x"
+   },
+   {
+    "t": "wall",
+    "x": 2,
+    "z": -6,
+    "len": 18,
+    "dir": "x"
+   },
+   {
+    "t": "door",
+    "id": 2,
+    "x": -8,
+    "z": -6,
+    "dir": "x",
+    "keys": true
+   },
+   {
+    "t": "key",
+    "x": -7.5,
+    "z": -2.5
+   },
+   {
+    "t": "gem",
+    "x": 0.5,
+    "z": -4
+   },
+   {
+    "t": "gem",
+    "x": -7.5,
+    "z": 2.5
+   }
+  ]
+ }
+}

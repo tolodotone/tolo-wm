@@ -1,0 +1,904 @@
+{"episodes": 50, "windows": 407, "running": 407, "latents": 9, "mg_frames": 33, "frame_map": [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 22, 23, 24]}
+configs/distilled_model/universal
+/venv/main/lib/python3.12/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.causal_model.CausalWanModel'>.load_config(...) followed by <class 'wan.modules.causal_model.CausalWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+  deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+The config attributes {'inject_sample_info': False} were passed to CausalWanModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+KV inference with 3 frames per block
+  0%|          | 0/3 [00:00<?, ?it/s]E1208 11:31:04.219000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/0] Runtime error during autotuning: 
+E1208 11:31:04.219000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/0] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1208 11:31:04.219000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/0] Ignoring this choice.
+AUTOTUNE convolution(1x16x3x44x80, 16x16x1x1x1)
+strides: [168960, 10560, 3520, 80, 1], [16, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_0 0.0063 ms 100.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_3 0.0063 ms 100.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=128, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_4 0.0063 ms 100.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_1 0.0068 ms 93.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  convolution 0.0075 ms 84.5% 
+  triton_convolution3d_2 0.0081 ms 77.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.7409 seconds and 0.5033 seconds precompiling for 7 choices
+AUTOTUNE convolution(1x96x3x354x642, 96x96x3x3x3)
+strides: [65453184, 681804, 227268, 642, 1], [2592, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 1.0761 ms 100.0% 
+  triton_convolution3d_254 9.6135 ms 11.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_259 12.4143 ms 8.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_256 15.8963 ms 6.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_255 20.4018 ms 5.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_253 23.8284 ms 4.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_258 24.9142 ms 4.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_257 27.5240 ms 3.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.7659 seconds and 0.0010 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x3x178x322, 192x192x3x3x3)
+strides: [33014016, 171948, 57316, 322, 1], [5184, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.7839 ms 100.0% 
+  triton_convolution3d_205 7.4649 ms 10.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_210 9.9259 ms 7.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_207 15.9971 ms 4.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_206 20.2664 ms 3.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_204 22.4385 ms 3.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_208 24.5731 ms 3.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_209 28.8272 ms 2.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.7758 seconds and 0.0011 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x3x90x162, 384x384x3x3x3)
+strides: [16796160, 43740, 14580, 162, 1], [10368, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.6597 ms 100.0% 
+  triton_convolution3d_156 6.2001 ms 10.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_161 10.3979 ms 6.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_158 18.7642 ms 3.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_159 23.2853 ms 2.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_157 24.5945 ms 2.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_155 29.1868 ms 2.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_160 31.3791 ms 2.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.8400 seconds and 0.0009 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x88x160, 192x384x3x3)
+strides: [5406720, 1, 61440, 384], [3456, 1, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.1767 ms 100.0% 
+  triton_convolution2d_126 0.1779 ms 99.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_124 0.1791 ms 98.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_121 0.2228 ms 79.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_123 0.2720 ms 65.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_125 0.2860 ms 61.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_120 0.3703 ms 47.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_122 0.6887 ms 25.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5398 seconds and 0.0007 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x3x46x82, 384x384x3x3x3)
+strides: [4345344, 11316, 3772, 82, 1], [10368, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.2511 ms 100.0% 
+  triton_convolution3d_91 0.8082 ms 31.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_86 0.9623 ms 26.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_88 1.1001 ms 22.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_87 1.2809 ms 19.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_89 1.6957 ms 14.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_90 2.0293 ms 12.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_85 11.4355 ms 2.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.6293 seconds and 0.0007 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x3x354x642, 3x96x3x3x3)
+strides: [65453184, 681804, 227268, 642, 1], [2592, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.5448 ms 100.0% 
+  triton_convolution3d_279 0.5900 ms 92.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_278 0.5994 ms 90.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_277 0.6367 ms 85.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_275 0.7869 ms 69.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_274 1.0113 ms 53.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_276 1.1429 ms 47.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.4295 seconds and 0.0007 seconds precompiling for 7 choices
+AUTOTUNE convolution(1x16x3x46x82, 384x16x3x3x3)
+strides: [181056, 11316, 3772, 82, 1], [432, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_11 0.0302 ms 100.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_6 0.0320 ms 94.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_8 0.0371 ms 81.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_9 0.0493 ms 61.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_7 0.0504 ms 59.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  convolution 0.0518 ms 58.2% 
+  triton_convolution3d_10 0.0748 ms 40.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_5 0.0916 ms 32.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7714 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE addmm(3520x1152, 3520x384, 384x1152)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.float16, torch.float16, torch.float16
+  bias_addmm 0.0280 ms 100.0% 
+  triton_mm_35 0.0282 ms 99.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_39 0.0285 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_43 0.0293 ms 95.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_37 0.0300 ms 93.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_42 0.0305 ms 91.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_40 0.0320 ms 87.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_36 0.0324 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_32 0.0344 ms 81.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_44 0.0361 ms 77.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.8858 seconds and 0.0006 seconds precompiling for 21 choices
+AUTOTUNE addmm(3520x384, 3520x384, 384x384)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.float16, torch.float16, torch.float16
+  triton_mm_56 0.0153 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_62 0.0158 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  bias_addmm 0.0158 ms 96.6% 
+  triton_mm_54 0.0158 ms 96.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_58 0.0159 ms 96.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_63 0.0160 ms 95.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_59 0.0164 ms 93.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_55 0.0165 ms 92.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_61 0.0170 ms 89.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_52 0.0187 ms 81.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.6033 seconds and 0.0006 seconds precompiling for 21 choices
+AUTOTUNE convolution(1x192x3x90x162, 384x192x3x3x3)
+strides: [8398080, 43740, 14580, 162, 1], [5184, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.3541 ms 100.0% 
+  triton_convolution3d_128 1.0758 ms 32.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_133 1.4653 ms 24.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_131 10.1877 ms 3.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_127 10.7870 ms 3.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_132 10.9062 ms 3.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_130 11.4246 ms 3.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_129 12.1605 ms 2.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.4730 seconds and 0.0004 seconds precompiling for 8 choices
+E1208 11:31:51.400000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/0] Runtime error during autotuning: 
+E1208 11:31:51.400000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/0] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1208 11:31:51.400000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/0] Ignoring this choice.
+AUTOTUNE convolution(1x192x1x88x160, 384x192x1x1x1)
+strides: [2703360, 14080, 14080, 160, 1], [192, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_144 0.0279 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  convolution 0.0293 ms 95.2% 
+  triton_convolution3d_147 0.0300 ms 93.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_145 0.0308 ms 90.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_142 0.0330 ms 84.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_141 0.0437 ms 64.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_146 0.0467 ms 59.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_143 0.0496 ms 56.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.6941 seconds and 0.0004 seconds precompiling for 9 choices
+AUTOTUNE convolution(1x384x176x320, 192x384x3x3)
+strides: [21626880, 1, 122880, 384], [3456, 1, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.3316 ms 100.0% 
+  triton_convolution2d_180 0.6516 ms 50.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_181 0.7191 ms 46.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_179 0.7564 ms 43.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_176 0.9388 ms 35.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_182 1.0711 ms 31.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_177 1.1726 ms 28.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_178 10.3851 ms 3.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5914 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x352x640, 96x192x3x3)
+strides: [43253760, 1, 122880, 192], [1728, 1, 576, 192]
+dtypes: torch.float16, torch.float16
+  convolution 0.3966 ms 100.0% 
+  triton_convolution2d_228 0.6444 ms 61.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_230 0.7220 ms 54.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_229 0.7274 ms 54.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_231 0.7764 ms 51.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_225 0.8656 ms 45.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_226 0.9756 ms 40.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_227 10.6959 ms 3.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5680 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x6x354x642, 96x96x3x3x3)
+strides: [130906368, 1363608, 227268, 642, 1], [2592, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 11.1612 ms 100.0% 
+  triton_convolution3d_543 32.1762 ms 34.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_548 51.3949 ms 21.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_545 80.2450 ms 13.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_542 94.2914 ms 11.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_544 95.4624 ms 11.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_547 114.5829 ms 9.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_546 125.2956 ms 8.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 5.0888 seconds and 0.0016 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x6x178x322, 192x192x3x3x3)
+strides: [66028032, 343896, 57316, 322, 1], [5184, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 10.1246 ms 100.0% 
+  triton_convolution3d_494 31.2294 ms 32.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_499 49.4925 ms 20.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_496 81.3257 ms 12.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_493 103.9226 ms 9.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_495 105.6734 ms 9.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_497 114.2213 ms 8.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_498 124.1236 ms 8.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 5.0866 seconds and 0.0013 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x4x90x162, 384x384x3x3x3)
+strides: [22394880, 58320, 14580, 162, 1], [10368, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 1.1994 ms 100.0% 
+  triton_convolution3d_438 19.0155 ms 6.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_443 20.5749 ms 5.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_440 40.4775 ms 3.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_441 46.7528 ms 2.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_439 50.0108 ms 2.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_442 56.1950 ms 2.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_437 59.5308 ms 2.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 2.9024 seconds and 0.0007 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x6x354x642, 3x96x3x3x3)
+strides: [130906368, 1363608, 227268, 642, 1], [2592, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 1.5435 ms 100.0% 
+  triton_convolution3d_566 7.6459 ms 20.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_567 8.0064 ms 19.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_568 9.4067 ms 16.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_564 10.7299 ms 14.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_565 11.0346 ms 14.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_563 20.2016 ms 7.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.2405 seconds and 0.0009 seconds precompiling for 7 choices
+AUTOTUNE convolution(1x384x3x44x80, 768x384x3x1x1)
+strides: [4055040, 10560, 3520, 80, 1], [1152, 3, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.0859 ms 100.0% 
+  triton_convolution3d_396 0.1023 ms 83.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_401 0.1159 ms 74.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_399 0.1160 ms 74.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_398 0.1256 ms 68.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_395 0.1419 ms 60.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_400 0.1535 ms 55.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_397 0.1904 ms 45.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.0705 seconds and 0.0003 seconds precompiling for 8 choices
+AUTOTUNE convolution(2x384x88x160, 192x384x3x3)
+strides: [5406720, 1, 61440, 384], [3456, 1, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.1883 ms 100.0% 
+  triton_convolution2d_406 0.3090 ms 60.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_408 0.3521 ms 53.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_407 0.4331 ms 43.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_405 0.4337 ms 43.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_403 0.4396 ms 42.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_402 0.5580 ms 33.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_404 1.4236 ms 13.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5746 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x4x90x162, 384x192x3x3x3)
+strides: [11197440, 58320, 14580, 162, 1], [5184, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.6391 ms 100.0% 
+  triton_convolution3d_410 9.3150 ms 6.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_415 10.0978 ms 6.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_412 14.7732 ms 4.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_411 19.6940 ms 3.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_413 22.6875 ms 2.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_409 25.4190 ms 2.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_414 28.3747 ms 2.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.7132 seconds and 0.0004 seconds precompiling for 8 choices
+E1208 11:35:19.581000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/1] Runtime error during autotuning: 
+E1208 11:35:19.581000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/1] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1208 11:35:19.581000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [2/1] Ignoring this choice.
+AUTOTUNE convolution(1x192x2x88x160, 384x192x1x1x1)
+strides: [5406720, 28160, 14080, 160, 1], [192, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.0393 ms 100.0% 
+  triton_convolution3d_426 0.0483 ms 81.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_429 0.0501 ms 78.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_424 0.0567 ms 69.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_427 0.0578 ms 68.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_423 0.0800 ms 49.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_425 0.0833 ms 47.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  triton_convolution3d_428 0.0858 ms 45.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.8032 seconds and 0.0004 seconds precompiling for 9 choices
+AUTOTUNE convolution(1x384x4x88x160, 768x384x3x1x1)
+strides: [21626880, 56320, 14080, 160, 1], [1152, 3, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.3804 ms 100.0% 
+  triton_convolution3d_459 0.7303 ms 52.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_464 0.7924 ms 48.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_462 0.8250 ms 46.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_461 0.8550 ms 44.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_458 0.9387 ms 40.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_463 1.0317 ms 36.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_460 1.2587 ms 30.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.6185 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE convolution(4x384x176x320, 192x384x3x3)
+strides: [21626880, 1, 122880, 384], [3456, 1, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 1.1996 ms 100.0% 
+  triton_convolution2d_469 7.6923 ms 15.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_470 9.7780 ms 12.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_468 10.2240 ms 11.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_465 10.6404 ms 11.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_471 13.3768 ms 9.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_466 17.6878 ms 6.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_467 83.7571 ms 1.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.9219 seconds and 0.0004 seconds precompiling for 8 choices
+AUTOTUNE convolution(4x192x352x640, 96x192x3x3)
+strides: [43253760, 1, 122880, 192], [1728, 1, 576, 192]
+dtypes: torch.float16, torch.float16
+  convolution 1.5109 ms 100.0% 
+  triton_convolution2d_520 7.8079 ms 19.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_515 8.6970 ms 17.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_517 9.6488 ms 15.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_519 10.4539 ms 14.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_514 10.4833 ms 14.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_518 10.6002 ms 14.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_516 63.2580 ms 2.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.7543 seconds and 0.0004 seconds precompiling for 8 choices
+E1208 11:39:32.214000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/5] Runtime error during autotuning: 
+E1208 11:39:32.214000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/5] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1208 11:39:32.214000 18439 site-packages/torch/_inductor/select_algorithm.py:2691] [1/5] Ignoring this choice.
+AUTOTUNE convolution(1x192x2x88x160, 384x192x1x1x1)
+strides: [192*s0*s53*s92, s0*s53*s92, s0*s92, s92, 1], [192, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.0397 ms 100.0% 
+  triton_convolution3d_653 0.0695 ms 57.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_650 0.0777 ms 51.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_652 0.0790 ms 50.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_649 0.0842 ms 47.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_655 0.0855 ms 46.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_654 0.1002 ms 39.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_651 0.1781 ms 22.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.9136 seconds and 0.4235 seconds precompiling for 9 choices
+AUTOTUNE convolution(1x192x4x90x162, 384x192x3x3x3)
+strides: [192*(s0 + 2)*(s30 + 2)*(s53 + 2), (s0 + 2)*(s30 + 2)*(s53 + 2), (s0 + 2)*(s30 + 2), s30 + 2, 1], [5184, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.6391 ms 100.0% 
+  triton_convolution3d_662 7.6606 ms 8.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_657 8.0678 ms 7.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_658 13.5261 ms 4.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_660 16.4721 ms 3.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_659 18.9649 ms 3.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_656 29.5375 ms 2.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_661 30.9284 ms 2.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.7098 seconds and 0.3877 seconds precompiling for 8 choices
+W1208 11:39:44.469000 18439 site-packages/torch/utils/_sympy/interp.py:176] [1/6] failed while executing pow_by_natural([VR[4, int_oo], VR[-1, -1]])
+AUTOTUNE convolution(1x384x4x90x162, 384x384x3x3x3)
+strides: [384*(s0 + 2)*(s30 + 2)*(s53 + 2), (s0 + 2)*(s30 + 2)*(s53 + 2), (s0 + 2)*(s30 + 2), s30 + 2, 1], [10368, 27, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 1.1953 ms 100.0% 
+  triton_convolution3d_664 19.3459 ms 6.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_669 19.7061 ms 6.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_666 35.7378 ms 3.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_665 41.5442 ms 2.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution3d_667 52.1739 ms 2.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_668 58.5575 ms 2.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_663 60.3129 ms 2.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 2.8911 seconds and 0.4016 seconds precompiling for 8 choices
+W1208 11:39:58.538000 18439 site-packages/torch/utils/_sympy/interp.py:176] [1/7] failed while executing pow_by_natural([VR[4, int_oo], VR[-1, -1]])
+W1208 11:40:04.417000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] torch._dynamo hit config.recompile_limit (8)
+W1208 11:40:04.417000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8]    function: 'forward' (/workspace/Matrix-Game/Matrix-Game-2/wan/modules/vae.py:28)
+W1208 11:40:04.417000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8]    last reason: 1/7: self._padding == (1, 1, 1, 1, 2, 0)                    
+W1208 11:40:04.417000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1208 11:40:04.417000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html.
+AUTOTUNE convolution(4x192x352x640, 96x192x3x3)
+strides: [768*s0*s92, 4*s0*s92, 2*s92, 1], [1728, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 9.5494 ms 100.0% 
+  triton_convolution2d_671 20.0746 ms 47.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_670 20.6468 ms 46.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_676 27.1088 ms 35.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_674 28.1172 ms 34.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_675 29.7796 ms 32.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_673 32.3903 ms 29.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_672 58.5201 ms 16.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 2.3840 seconds and 0.3479 seconds precompiling for 8 choices
+ 33%|███▎      | 1/3 [09:39<19:18, 579.38s/it] 67%|██████▋   | 2/3 [09:43<04:00, 240.93s/it]100%|██████████| 3/3 [09:49<00:00, 133.49s/it]100%|██████████| 3/3 [09:49<00:00, 196.35s/it]
+  0%|          | 0/3 [00:00<?, ?it/s]W1208 11:41:01.547000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] torch._dynamo hit config.recompile_limit (8)
+W1208 11:41:01.547000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8]    function: 'forward' (/workspace/Matrix-Game/Matrix-Game-2/wan/modules/vae.py:51)
+W1208 11:41:01.547000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8]    last reason: 5/7: tensor 'x' size mismatch at index 1. expected 192, actual 384
+W1208 11:41:01.547000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1208 11:41:01.547000 18439 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html.
+AUTOTUNE convolution(1x384x176x320, 192x384x3x3)
+strides: [1536*s0*s92, 4*s0*s92, 2*s92, 1], [3456, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.4345 ms 100.0% 
+  triton_convolution2d_685 1.3459 ms 32.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_690 1.4948 ms 29.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_688 1.8337 ms 23.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_684 1.9663 ms 22.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_687 7.4320 ms 5.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_686 8.5284 ms 5.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  triton_convolution2d_689 10.4105 ms 4.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5483 seconds and 0.4559 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x352x640, 96x192x3x3)
+strides: [768*s0*s92, 4*s0*s92, 2*s92, 1], [1728, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.6288 ms 100.0% 
+  triton_convolution2d_692 1.3900 ms 45.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_691 1.4364 ms 43.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_697 1.7266 ms 36.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_695 1.8410 ms 34.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_696 1.9658 ms 32.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_694 1.9876 ms 31.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_693 12.4328 ms 5.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.7301 seconds and 0.3662 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x3x44x80, 768x384x3x1x1)
+strides: [1152*s0*s92, 3*s0*s92, s0*s92, s92, 1], [1152, 3, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.0859 ms 100.0% 
+  triton_convolution3d_699 0.1096 ms 78.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_702 0.1315 ms 65.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_701 0.1342 ms 64.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_704 0.1412 ms 60.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_698 0.1412 ms 60.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_703 0.1548 ms 55.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_700 0.2814 ms 30.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.1302 seconds and 0.4651 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x4x88x160, 768x384x3x1x1)
+strides: [1536*s0*s92, 4*s0*s92, s0*s92, s92, 1], [1152, 3, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  convolution 0.3791 ms 100.0% 
+  triton_convolution3d_713 0.7450 ms 50.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_715 0.9243 ms 41.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_712 0.9286 ms 40.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_718 0.9517 ms 39.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_716 0.9892 ms 38.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_717 0.9968 ms 38.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_714 9.3472 ms 4.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.5551 seconds and 0.4983 seconds precompiling for 8 choices
+AUTOTUNE convolution(4x384x176x320, 192x384x3x3)
+strides: [1536*s0*s92, 4*s0*s92, 2*s92, 1], [3456, 9, 3, 1]
+dtypes: torch.float16, torch.float16
+  convolution 1.5652 ms 100.0% 
+  triton_convolution2d_720 15.9587 ms 9.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_725 18.0963 ms 8.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_722 32.1805 ms 4.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_719 33.5658 ms 4.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_723 34.2001 ms 4.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_724 46.9391 ms 3.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_721 58.7278 ms 2.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=3, KERNEL_W=3, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 2.6821 seconds and 0.2822 seconds precompiling for 8 choices
+ 33%|███▎      | 1/3 [01:01<02:02, 61.46s/it] 67%|██████▋   | 2/3 [01:06<00:28, 28.06s/it]100%|██████████| 3/3 [01:11<00:00, 17.83s/it]100%|██████████| 3/3 [01:11<00:00, 23.93s/it]
+1/407 bot-1@16 671.78s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.74s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+2/407 bot-1@21 38.04s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+3/407 bot-1047292@16 38.14s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+4/407 bot-1047292@21 37.86s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+5/407 bot-1047292@26 37.87s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+6/407 bot-1047304@16 38.1s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+7/407 bot-1047304@21 38.39s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+8/407 bot-1047304@26 38.08s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+9/407 bot-1047304@31 38.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+10/407 bot-104745@16 38.16s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+11/407 bot-104745@21 38.17s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+12/407 bot-104745@26 38.31s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+13/407 bot-104745@31 38.09s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+14/407 bot-104745@36 38.06s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+15/407 bot-104745@41 38.19s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+16/407 bot-104745@46 37.94s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+17/407 bot-104745@51 38.12s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+18/407 bot-104745@56 38.12s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+{"episodes": 50, "windows": 407, "running": 136, "latents": 9, "mg_frames": 33, "frame_map": [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 22, 23, 24]}
+configs/distilled_model/universal
+/venv/main/lib/python3.12/site-packages/diffusers/configuration_utils.py:245: FutureWarning: It is deprecated to pass a pretrained model name or path to `from_config`.If you were trying to load a model, please use <class 'wan.modules.causal_model.CausalWanModel'>.load_config(...) followed by <class 'wan.modules.causal_model.CausalWanModel'>.from_config(...) instead. Otherwise, please make sure to pass a configuration dictionary instead. This functionality will be removed in v1.0.0.
+  deprecate("config-passed-as-path", "1.0.0", deprecation_message, standard_warn=False)
+The config attributes {'inject_sample_info': False} were passed to CausalWanModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+KV inference with 3 frames per block
+  0%|          | 0/3 [00:00<?, ?it/s]W1208 11:55:38.875000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] torch._dynamo hit config.recompile_limit (8)
+W1208 11:55:38.875000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8]    function: 'forward' (/workspace/Matrix-Game/Matrix-Game-2/wan/modules/vae.py:28)
+W1208 11:55:38.875000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8]    last reason: 1/7: self._padding == (1, 1, 1, 1, 2, 0)                    
+W1208 11:55:38.875000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1208 11:55:38.875000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [1/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html.
+ 33%|███▎      | 1/3 [01:33<03:06, 93.04s/it] 67%|██████▋   | 2/3 [01:37<00:40, 40.68s/it]100%|██████████| 3/3 [01:42<00:00, 24.68s/it]100%|██████████| 3/3 [01:42<00:00, 34.24s/it]
+  0%|          | 0/3 [00:00<?, ?it/s]W1208 11:56:06.831000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] torch._dynamo hit config.recompile_limit (8)
+W1208 11:56:06.831000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8]    function: 'forward' (/workspace/Matrix-Game/Matrix-Game-2/wan/modules/vae.py:51)
+W1208 11:56:06.831000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8]    last reason: 5/7: tensor 'x' size mismatch at index 1. expected 192, actual 384
+W1208 11:56:06.831000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1208 11:56:06.831000 94714 site-packages/torch/_dynamo/convert_frame.py:1016] [5/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html.
+ 33%|███▎      | 1/3 [00:11<00:22, 11.25s/it] 67%|██████▋   | 2/3 [00:15<00:07,  7.40s/it]100%|██████████| 3/3 [00:21<00:00,  6.58s/it]100%|██████████| 3/3 [00:21<00:00,  7.18s/it]
+7/136 bot-104745@61 135.79s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+8/136 bot-11@21 38.34s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+9/136 bot-1152021@16 38.1s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+10/136 bot-1152021@31 38.1s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+11/136 bot-1152021@46 38.08s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+12/136 bot-1152021@61 38.03s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+13/136 bot-1152021@76 38.06s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+14/136 bot-1152021@91 38.15s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+15/136 bot-1152032@16 37.98s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.74s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+16/136 bot-1152032@31 37.95s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+17/136 bot-1152032@46 37.98s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+18/136 bot-1152032@61 44.1s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+19/136 bot-1152032@76 37.82s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+20/136 bot-1152032@91 38.31s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+21/136 bot-1256750@16 38.21s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.74s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+22/136 bot-1256750@31 37.92s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.74s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+23/136 bot-1256759@26 39.0s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+24/136 bot-1361478@16 38.04s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+25/136 bot-1361478@31 38.08s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+26/136 bot-1361478@46 38.1s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:09<00:05,  5.17s/it]100%|██████████| 3/3 [00:15<00:00,  5.40s/it]100%|██████████| 3/3 [00:15<00:00,  5.19s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  5.00s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+27/136 bot-1361478@61 39.59s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.43s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+28/136 bot-1361478@76 42.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+29/136 bot-1361480@26 37.93s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+30/136 bot-1361480@41 37.99s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+31/136 bot-1361483@21 38.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+32/136 bot-1361483@36 38.09s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+33/136 bot-1361483@51 38.22s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.43s/it]100%|██████████| 3/3 [00:14<00:00,  5.01s/it]100%|██████████| 3/3 [00:14<00:00,  4.78s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+34/136 bot-1361483@66 38.28s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  5.01s/it]100%|██████████| 3/3 [00:14<00:00,  4.78s/it]
+35/136 bot-1361488@26 38.26s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+36/136 bot-1361488@41 38.13s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+37/136 bot-1466210@26 38.22s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+38/136 bot-1466210@41 38.17s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.74s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+39/136 bot-1466210@56 38.3s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+40/136 bot-1466210@71 38.09s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+41/136 bot-1466210@86 37.93s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+42/136 bot-1570936@16 38.01s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+43/136 bot-1570936@31 37.95s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  5.01s/it]100%|██████████| 3/3 [00:14<00:00,  4.78s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+44/136 bot-1570937@16 38.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+45/136 bot-1570941@16 37.72s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+46/136 bot-1570944@16 38.0s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.75s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.43s/it]100%|██████████| 3/3 [00:14<00:00,  5.00s/it]100%|██████████| 3/3 [00:14<00:00,  4.78s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  5.00s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+47/136 bot-1570944@31 38.18s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.43s/it]100%|██████████| 3/3 [00:14<00:00,  5.00s/it]100%|██████████| 3/3 [00:14<00:00,  4.77s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+48/136 bot-1570944@46 38.15s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.73s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.99s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+49/136 bot-16@26 38.17s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+50/136 bot-1675671@21 38.07s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+51/136 bot-1675671@36 37.84s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.42s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+52/136 bot-1885136@16 38.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+53/136 bot-1989860@16 37.9s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.96s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+54/136 bot-1989860@31 37.77s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+55/136 bot-1989860@46 37.97s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+56/136 bot-1989863@16 38.07s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.97s/it]100%|██████████| 3/3 [00:14<00:00,  4.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+57/136 bot-1989863@31 38.05s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.72s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+58/136 bot-1989863@46 37.86s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.40s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.98s/it]100%|██████████| 3/3 [00:14<00:00,  4.75s/it]
+59/136 bot-1989863@61 37.98s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.71s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.86s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+60/136 bot-2094582@21 37.61s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.86s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+61/136 bot-2094582@36 37.15s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+62/136 bot-2094582@51 37.34s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:04<00:08,  4.09s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.41s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.76s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+63/136 bot-2094582@66 37.6s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+64/136 bot-2094582@81 37.38s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+65/136 bot-2094582@96 37.72s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+66/136 bot-2094582@111 37.45s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+67/136 bot-209471@21 37.56s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+68/136 bot-209471@36 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+69/136 bot-209471@51 37.7s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+70/136 bot-209471@66 37.72s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+71/136 bot-2199314@26 37.8s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+72/136 bot-2304044@26 37.47s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+73/136 bot-2304044@41 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.88s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+74/136 bot-2304044@56 37.62s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+75/136 bot-2304044@71 37.47s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+76/136 bot-2408770@26 37.41s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+77/136 bot-2408770@41 37.46s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+78/136 bot-2408770@56 37.47s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+79/136 bot-2408770@71 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+80/136 bot-2408770@86 37.68s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+81/136 bot-2408770@101 37.67s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+82/136 bot-2408770@116 37.63s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+83/136 bot-2408780@26 37.56s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+84/136 bot-2408780@41 37.63s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+85/136 bot-2408780@56 37.52s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+86/136 bot-2408780@71 37.44s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+87/136 bot-2408780@86 37.26s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+88/136 bot-2408783@26 37.42s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+89/136 bot-2408783@41 37.63s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.88s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+90/136 bot-2408783@56 37.57s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+91/136 bot-2408783@71 37.55s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.39s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+92/136 bot-2408783@86 37.79s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+93/136 bot-2408783@101 37.65s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+94/136 bot-2408783@116 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+95/136 bot-2408783@131 37.26s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+96/136 bot-2408783@146 37.62s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+97/136 bot-2513508@16 37.67s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+98/136 bot-2722959@21 37.49s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+99/136 bot-2722959@36 37.3s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+100/136 bot-2722959@51 37.38s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+101/136 bot-2722959@66 37.54s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+102/136 bot-2722959@81 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+103/136 bot-2722959@96 37.57s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+104/136 bot-2932427@26 37.53s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+105/136 bot-2932427@41 37.65s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+106/136 bot-314188@21 37.43s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+107/136 bot-314197@21 37.26s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+108/136 bot-418922@16 37.19s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+109/136 bot-418922@31 37.24s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.86s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.63s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+110/136 bot-418922@46 37.2s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+111/136 bot-418932@21 37.22s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.87s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+112/136 bot-523651@16 37.22s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.63s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.62s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.29s/it]100%|██████████| 3/3 [00:13<00:00,  4.86s/it]100%|██████████| 3/3 [00:13<00:00,  4.64s/it]
+113/136 bot-523651@31 37.15s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+114/136 bot-523651@46 37.46s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+115/136 bot-523651@61 37.54s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.30s/it]100%|██████████| 3/3 [00:13<00:00,  4.86s/it]100%|██████████| 3/3 [00:13<00:00,  4.65s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+116/136 bot-523651@76 37.32s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+117/136 bot-523651@91 37.49s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.63s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+118/136 bot-523651@106 37.45s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+119/136 bot-523658@26 37.41s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+120/136 bot-523658@41 37.62s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+121/136 bot-523658@56 37.48s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.38s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.73s/it]
+122/136 bot-523658@71 37.66s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.31s/it]100%|██████████| 3/3 [00:13<00:00,  4.88s/it]100%|██████████| 3/3 [00:13<00:00,  4.66s/it]
+123/136 bot-628387@16 37.55s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+124/136 bot-628387@31 37.49s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+125/136 bot-628387@46 37.59s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+126/136 bot-733104@26 37.49s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.64s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:13<00:00,  4.89s/it]100%|██████████| 3/3 [00:13<00:00,  4.67s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.89s/it]100%|██████████| 3/3 [00:14<00:00,  4.67s/it]
+127/136 bot-733104@41 37.33s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+128/136 bot-837844@26 37.53s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.70s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+129/136 bot-837844@41 37.78s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+130/136 bot-837844@56 37.74s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+131/136 bot-837844@71 37.93s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.95s/it]100%|██████████| 3/3 [00:14<00:00,  4.72s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+132/136 bot-837844@86 37.99s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.37s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.32s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+133/136 bot-9@26 37.92s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.33s/it]100%|██████████| 3/3 [00:14<00:00,  4.90s/it]100%|██████████| 3/3 [00:14<00:00,  4.68s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.92s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+134/136 bot-942574@21 37.89s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.68s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.91s/it]100%|██████████| 3/3 [00:14<00:00,  4.69s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.69s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.35s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+135/136 bot-942575@21 37.76s peak 11.93 GB
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.66s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]100%|██████████| 3/3 [00:14<00:00,  4.94s/it]100%|██████████| 3/3 [00:14<00:00,  4.71s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:03<00:07,  3.65s/it] 67%|██████▋   | 2/3 [00:08<00:04,  4.34s/it]100%|██████████| 3/3 [00:14<00:00,  4.93s/it]100%|██████████| 3/3 [00:14<00:00,  4.70s/it]
+136/136 bot-942575@36 38.06s peak 11.93 GB
+{"windows": 148, "minutes": 83.6, "peak_gb": 11.93}

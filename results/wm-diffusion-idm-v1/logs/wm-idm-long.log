@@ -1,0 +1,23 @@
+350 train, 50 held out levels on cuda
+fraction 1.0: 350 levels, 26890 frames
+  step 1000 loss 0.3870
+  step 2000 loss 0.3757
+  step 3000 loss 0.1699
+  step 4000 loss 0.5175
+  step 5000 loss 0.1852
+  step 6000 loss 0.0361
+  step 7000 loss 0.0366
+  step 8000 loss 0.0419
+  step 9000 loss 0.0565
+  step 10000 loss 0.1154
+  step 11000 loss 0.0639
+  step 12000 loss 0.0311
+  step 13000 loss 0.4898
+  step 14000 loss 0.0313
+  step 15000 loss 0.0184
+  step 16000 loss 0.0148
+  step 17000 loss 0.0096
+  step 18000 loss 0.0009
+  step 19000 loss 0.0020
+  step 20000 loss 0.0072
+{"fraction": 1.0, "levels": 350, "frames": 26890, "minutes_of_play": 44.8, "seconds": 251, "windows": 3491, "macro_f1": 0.9289806449642937, "exact_keys": 0.9851045545688915, "mouse_dx_r2": 0.6574375629425049, "turn_sign_acc": 0.9703264094955489}

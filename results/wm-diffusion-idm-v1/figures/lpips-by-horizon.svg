@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="system-ui, sans-serif" font-size="12">
+<rect width="640" height="360" fill="#fff"/>
+<text x="56" y="20" font-size="14" font-weight="600">Held-out levels: LPIPS, lower is better</text>
+<line x1="56" x2="624" y1="316.0" y2="316.0" stroke="#eee"/><text x="50" y="320.0" text-anchor="end" fill="#555">0.147</text>
+<line x1="56" x2="624" y1="245.5" y2="245.5" stroke="#eee"/><text x="50" y="249.5" text-anchor="end" fill="#555">0.275</text>
+<line x1="56" x2="624" y1="175.0" y2="175.0" stroke="#eee"/><text x="50" y="179.0" text-anchor="end" fill="#555">0.402</text>
+<line x1="56" x2="624" y1="104.5" y2="104.5" stroke="#eee"/><text x="50" y="108.5" text-anchor="end" fill="#555">0.529</text>
+<line x1="56" x2="624" y1="34.0" y2="34.0" stroke="#eee"/><text x="50" y="38.0" text-anchor="end" fill="#555">0.656</text>
+<text x="56.0" y="334" text-anchor="middle" fill="#555">1</text>
+<text x="205.5" y="334" text-anchor="middle" fill="#555">6</text>
+<text x="354.9" y="334" text-anchor="middle" fill="#555">11</text>
+<text x="474.5" y="334" text-anchor="middle" fill="#555">15</text>
+<text x="624.0" y="334" text-anchor="middle" fill="#555">20</text>
+<text x="340.0" y="352" text-anchor="middle" fill="#333">frames ahead (10 fps)</text>
+<text x="14" y="175.0" transform="rotate(-90 14 175.0)" text-anchor="middle" fill="#333">LPIPS, lower is better</text>
+<polyline points="56.0,288.2 85.9,254.1 115.8,235.3 145.7,228.4 175.6,224.7 205.5,222.9 235.4,215.1 265.3,204.8 295.2,200.5 325.1,196.4 354.9,194.9 384.8,190.1 414.7,183.0 444.6,179.1 474.5,175.4 504.4,174.2 534.3,170.9 564.2,164.9 594.1,163.6 624.0,162.1" fill="none" stroke="#9a9a9a" stroke-width="2"/>
+<rect x="454" y="40" width="12" height="3" fill="#9a9a9a"/><text x="472" y="45" fill="#333">Regression v1</text>
+<polyline points="56.0,267.7 85.9,203.7 115.8,160.3 145.7,127.5 175.6,109.7 205.5,92.7 235.4,82.5 265.3,73.7 295.2,66.6 325.1,63.6 354.9,58.2 384.8,55.6 414.7,55.5 444.6,53.6 474.5,56.9 504.4,53.4 534.3,55.2 564.2,56.5 594.1,56.3 624.0,59.0" fill="none" stroke="#2a6fdb" stroke-width="2"/>
+<rect x="454" y="58" width="12" height="3" fill="#2a6fdb"/><text x="472" y="63" fill="#333">Diffusion (EDM)</text>
+<polyline points="56.0,296.6 85.9,235.2 115.8,212.5 145.7,198.6 175.6,189.2 205.5,180.7 235.4,177.5 265.3,172.5 295.2,168.8 325.1,164.2 354.9,160.8 384.8,157.9 414.7,155.6 444.6,154.6 474.5,150.0 504.4,148.6 534.3,146.3 564.2,143.6 594.1,142.2 624.0,140.4" fill="none" stroke="#d9822b" stroke-width="2"/>
+<rect x="454" y="76" width="12" height="3" fill="#d9822b"/><text x="472" y="81" fill="#333">Copy last frame</text>
+</svg>
