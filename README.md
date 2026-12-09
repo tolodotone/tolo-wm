@@ -53,7 +53,7 @@ python scripts/wm_eval.py sample data/wm-model data/wm-eval
 
 ## Data
 
-The format is in [docs/data-format.md](docs/data-format.md). The full dataset (more than 1,400 episodes across rooms, sea, sky and forest) will be published on Hugging Face under CC BY 4.0. The levels behind official Arena scores stay private, so they stay held out.
+The format is in [docs/data-format.md](docs/data-format.md). The full dataset is on Hugging Face under CC BY 4.0: [tolo-one/tolo-wm-episodes](https://huggingface.co/datasets/tolo-one/tolo-wm-episodes), 1,877 episodes and 158,457 frames (about 4.4 hours at 10 fps) across rooms, sea, sky and forest. Baseline weights are at [tolo-one/tolo-wm-baselines](https://huggingface.co/tolo-one/tolo-wm-baselines). The levels behind official Arena scores stay private, so they stay held out.
 
 ## License
 

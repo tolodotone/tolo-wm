@@ -6,6 +6,7 @@ One folder per episode.
 |---|---|
 | `meta.json` | Episode id, source (`bot` or `explorer`), engine version, fps, frame size, frame count and the level layout |
 | `frames/NNNN.jpg` | One 320x180 frame per step, at 10 fps |
+| `frames/NNNN.ids` | Object mask for that frame: one bit per pixel (7,200 bytes), low bit first, rows from the top. A bit is set where a movable body or a pickup is drawn |
 | `actions.jsonl` | One line per frame |
 | `inputs.b64` | Every engine tick of input, packed. With the engine version, it replays the episode exactly |
 
